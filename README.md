@@ -1,46 +1,45 @@
 # 📝 Blog CRUD Application
 
-Aplicación CRUD de Blog desarrollada con Spring Boot 4.0, MySQL 8.0 y Docker. Permite crear, leer, actualizar y eliminar posts de blog de manera sencilla.
+Aplicación CRUD completa de Blog desarrollada con Spring Boot 3.4.1, MySQL 8.0 y Docker. Incluye una interfaz web moderna y elegante para crear, leer, actualizar y eliminar posts de blog.
+
+![Java](https://img.shields.io/badge/Java-17-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4.1-brightgreen)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-blue)
+![Docker](https://img.shields.io/badge/Docker-Compose-blue)
+
+## ✨ Características
+
+- ✅ **CRUD Completo**: Crear, leer, actualizar y eliminar posts
+- ✅ **Interfaz Web Moderna**: UI elegante y responsiva con gradientes y animaciones
+- ✅ **API REST**: Endpoints documentados y fáciles de usar
+- ✅ **Base de Datos MySQL**: Con datos de ejemplo incluidos
+- ✅ **Dockerizado**: Todo corre en contenedores (aplicación + base de datos)
+- ✅ **Arquitectura Limpia**: DDD con principios SOLID
+- ✅ **Validaciones**: Validación de datos con Bean Validation
+- ✅ **Manejo de Errores**: Gestión centralizada de excepciones
+- ✅ **Código Documentado**: Javadoc completo y comentarios útiles
+- ✅ **Listo para SonarQube**: Cumple con las mejores prácticas
 
 ## 🏗️ Arquitectura
 
-La aplicación sigue una arquitectura en capas basada en **Domain-Driven Design (DDD)** y principios **SOLID**:
-
 ```
-├── presentation/       # Capa de presentación (Controllers)
-├── application/        # Capa de aplicación (Services, DTOs, Mappers)
-├── domain/            # Capa de dominio (Entities)
-└── infrastructure/    # Capa de infraestructura (Repositories, Exceptions)
+presentation/       → Controllers (API REST)
+application/        → Services, DTOs, Mappers
+domain/            → Entities (Modelo de dominio)
+infrastructure/    → Repositories, Exceptions
 ```
 
-### Principios SOLID Aplicados
+**Principios aplicados:** SOLID, DDD, Clean Architecture, Separation of Concerns
 
-- **Single Responsibility (SRP)**: Cada clase tiene una única responsabilidad
-- **Open/Closed (OCP)**: Uso de interfaces para extensibilidad
-- **Liskov Substitution (LSP)**: Implementaciones correctas de interfaces
-- **Interface Segregation (ISP)**: Interfaces específicas y cohesivas
-- **Dependency Inversion (DIP)**: Dependencia de abstracciones, no de implementaciones concretas
+## 🚀 Inicio Rápido
 
-## 🚀 Tecnologías Utilizadas
-
-- **Java 17**
-- **Spring Boot 4.0.0**
-- **Spring Data JPA**
-- **MySQL 8.0**
-- **Docker & Docker Compose**
-- **Maven 3.9.11**
-- **Lombok**
-- **Jakarta Validation**
-
-## 📋 Prerrequisitos
+### Prerrequisitos
 
 - Docker Desktop instalado
 - Docker Compose
 - Puerto 8080 y 3306 disponibles
 
-## 🔧 Instalación y Ejecución
-
-### Opción 1: Con Docker Compose (Recomendado)
+### Instalación
 
 1. **Clonar el repositorio**
 ```bash
@@ -53,217 +52,217 @@ cd CRUD_Blog
 mkdir -p init-db
 ```
 
-3. **Copiar el script de inicialización**
-```bash
-# Coloca el archivo 01-init.sql en la carpeta init-db/
+3. **Asegurarse de que todos los archivos estén en su lugar**
+```
+init-db/01-init.sql
+src/main/resources/static/index.html
+src/main/resources/application.properties
+docker-compose.yml
+Dockerfile
 ```
 
 4. **Iniciar los contenedores**
 ```bash
-docker-compose up -d
+docker-compose up -d --build
 ```
 
-5. **Verificar que los contenedores están corriendo**
-```bash
-docker-compose ps
-```
-
-6. **Ver logs de la aplicación**
+5. **Esperar a que la aplicación esté lista** (2-3 minutos)
 ```bash
 docker-compose logs -f blog_app
+# Buscar: "Started CrudBlogApplication"
 ```
 
-7. **Acceder a la aplicación**
-- API: http://localhost:8080/api/posts
-- MySQL: localhost:3306 (usuario: root, password: root)
+6. **Acceder a la aplicación**
+- **Interfaz Web**: http://localhost:8080
+- **API REST**: http://localhost:8080/api/posts
 
-### Opción 2: Ejecución Local (sin Docker)
+## 🌐 Interfaz Web
 
-1. **Configurar MySQL local**
-```sql
-CREATE DATABASE blog_db;
-```
+### Características de la UI
 
-2. **Compilar la aplicación**
+- 🎨 **Diseño Moderno**: Gradientes suaves y tarjetas con sombras
+- 📱 **Responsivo**: Se adapta a móviles, tablets y escritorio
+- ✨ **Animaciones**: Efectos hover y transiciones suaves
+- 🔄 **Tiempo Real**: Actualización inmediata de la lista de posts
+- ✏️ **Modal de Edición**: Interfaz elegante para editar posts
+- 🗑️ **Confirmación de Eliminación**: Previene eliminaciones accidentales
+- 📅 **Timestamps Automáticos**: Fechas formateadas automáticamente
+- 🎯 **Validación de Formularios**: Validación en cliente y servidor
+
+### Uso de la Interfaz
+
+1. **Crear un Post**:
+    - Completa el formulario con título, autor y contenido
+    - Haz clic en "Publicar Post"
+    - El post aparece inmediatamente en la lista
+
+2. **Editar un Post**:
+    - Haz clic en el botón "✏️ Editar"
+    - Se abre un modal con los datos del post
+    - Modifica los campos necesarios
+    - Haz clic en "Guardar Cambios"
+
+3. **Eliminar un Post**:
+    - Haz clic en el botón "🗑️ Eliminar"
+    - Confirma la eliminación
+    - El post desaparece de la lista
+
+## 📡 API REST
+
+### Endpoints Disponibles
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| `GET` | `/api/posts` | Obtener todos los posts |
+| `GET` | `/api/posts/{id}` | Obtener un post por ID |
+| `POST` | `/api/posts` | Crear un nuevo post |
+| `PUT` | `/api/posts/{id}` | Actualizar un post |
+| `DELETE` | `/api/posts/{id}` | Eliminar un post |
+| `GET` | `/api/posts/search/author?author={name}` | Buscar por autor |
+| `GET` | `/api/posts/search/title?title={text}` | Buscar por título |
+
+### Ejemplos de Uso
+
+#### Crear un Post
 ```bash
-./mvnw clean package -DskipTests
-```
-
-3. **Ejecutar la aplicación**
-```bash
-./mvnw spring-boot:run
-```
-
-## 📡 Endpoints de la API
-
-### Crear Post
-```bash
-POST http://localhost:8080/api/posts
-Content-Type: application/json
-
-{
-  "title": "Mi primer post",
-  "content": "Este es el contenido de mi primer post",
-  "author": "Juan Pérez"
-}
-```
-
-### Obtener todos los Posts
-```bash
-GET http://localhost:8080/api/posts
-```
-
-### Obtener Post por ID
-```bash
-GET http://localhost:8080/api/posts/1
-```
-
-### Actualizar Post
-```bash
-PUT http://localhost:8080/api/posts/1
-Content-Type: application/json
-
-{
-  "title": "Post actualizado",
-  "content": "Contenido actualizado",
-  "author": "Juan Pérez"
-}
-```
-
-### Eliminar Post
-```bash
-DELETE http://localhost:8080/api/posts/1
-```
-
-### Buscar por Autor
-```bash
-GET http://localhost:8080/api/posts/search/author?author=Juan
-```
-
-### Buscar por Título
-```bash
-GET http://localhost:8080/api/posts/search/title?title=Docker
-```
-
-## 🧪 Pruebas con cURL
-
-```bash
-# Crear un post
 curl -X POST http://localhost:8080/api/posts \
   -H "Content-Type: application/json" \
   -d '{
-    "title": "Introducción a Docker",
-    "content": "Docker es una plataforma increíble para contenedores",
-    "author": "María García"
+    "title": "Mi Primer Post",
+    "content": "Este es el contenido de mi primer post",
+    "author": "Juan Pérez"
   }'
+```
 
-# Obtener todos los posts
+#### Obtener Todos los Posts
+```bash
 curl http://localhost:8080/api/posts
+```
 
-# Obtener un post específico
-curl http://localhost:8080/api/posts/1
-
-# Actualizar un post
+#### Actualizar un Post
+```bash
 curl -X PUT http://localhost:8080/api/posts/1 \
   -H "Content-Type: application/json" \
   -d '{
-    "title": "Docker Actualizado",
-    "content": "Contenido actualizado sobre Docker",
-    "author": "María García"
+    "title": "Post Actualizado",
+    "content": "Contenido actualizado",
+    "author": "Juan Pérez"
   }'
-
-# Eliminar un post
-curl -X DELETE http://localhost:8080/api/posts/1
-
-# Buscar por autor
-curl "http://localhost:8080/api/posts/search/author?author=María"
-
-# Buscar por título
-curl "http://localhost:8080/api/posts/search/title?title=Docker"
 ```
 
-## 🗄️ Estructura de la Base de Datos
+#### Eliminar un Post
+```bash
+curl -X DELETE http://localhost:8080/api/posts/1
+```
 
-### Tabla: blog_posts
+#### Buscar por Autor
+```bash
+curl "http://localhost:8080/api/posts/search/author?author=Juan"
+```
 
-| Campo | Tipo | Restricciones |
-|-------|------|---------------|
-| id | BIGINT | PRIMARY KEY, AUTO_INCREMENT |
-| title | VARCHAR(200) | NOT NULL |
-| content | TEXT | NOT NULL |
-| author | VARCHAR(100) | NOT NULL |
-| created_at | DATETIME | NOT NULL |
-| updated_at | DATETIME | NULL |
+## 🗄️ Base de Datos
+
+### Estructura de la Tabla `blog_posts`
+
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| `id` | BIGINT | ID auto-incremental (PK) |
+| `title` | VARCHAR(200) | Título del post |
+| `content` | TEXT | Contenido del post |
+| `author` | VARCHAR(100) | Autor del post |
+| `created_at` | DATETIME | Fecha de creación |
+| `updated_at` | DATETIME | Fecha de última actualización |
 
 ### Índices
-- Índice en `author` para búsquedas eficientes
-- Índice en `created_at` para ordenamiento
 
-## 🐳 Comandos Docker Útiles
+- `idx_author`: Para búsquedas por autor
+- `idx_created_at`: Para ordenamiento por fecha
+- `idx_title`: Para búsquedas por título
+
+### Datos de Ejemplo
+
+La base de datos se inicializa con 3 posts de ejemplo:
+1. Bienvenido a Mi Blog
+2. Introducción a Spring Boot
+3. Docker y Contenedores
+
+## 🐳 Docker
+
+### Arquitectura de Contenedores
+
+```
+┌──────────────────────────┐
+│   blog_spring_app        │
+│   Spring Boot 3.4.1      │
+│   Puerto: 8080           │
+└──────────┬───────────────┘
+           │
+           │ JDBC Connection
+           ↓
+┌──────────────────────────┐
+│   blog_mysql             │
+│   MySQL 8.0              │
+│   Puerto: 3306           │
+│   Volumen: mysql_data    │
+└──────────────────────────┘
+```
+
+### Comandos Docker Útiles
 
 ```bash
-# Detener los contenedores
+# Ver estado de los contenedores
+docker-compose ps
+
+# Ver logs en tiempo real
+docker-compose logs -f
+
+# Reiniciar la aplicación
+docker-compose restart blog_app
+
+# Detener todo (mantiene datos)
 docker-compose down
 
-# Detener y eliminar volúmenes (limpia la base de datos)
+# Detener todo (elimina datos)
 docker-compose down -v
 
-# Reconstruir las imágenes
-docker-compose build
-
-# Ver logs de un servicio específico
-docker-compose logs -f mysql
-docker-compose logs -f blog_app
-
-# Acceder al contenedor MySQL
+# Acceder a MySQL
 docker exec -it blog_mysql mysql -uroot -proot blog_db
 
-# Acceder al contenedor de la aplicación
-docker exec -it blog_spring_app sh
-
-# Reiniciar solo un servicio
-docker-compose restart blog_app
+# Ver posts en la BD
+docker exec -it blog_mysql mysql -uroot -proot blog_db \
+  -e "SELECT * FROM blog_posts;"
 ```
 
-## 🔍 Verificación de Funcionamiento
+## 🧪 Testing
 
-1. **Verificar que MySQL está corriendo**
+### Ejecutar Tests
+
 ```bash
-docker exec -it blog_mysql mysql -uroot -proot -e "SHOW DATABASES;"
+# Con Maven
+./mvnw test
+
+# Con Docker (compilación completa)
+docker-compose build
 ```
 
-2. **Verificar que la aplicación está corriendo**
-```bash
-curl http://localhost:8080/api/posts
-```
+### Estructura de Tests
 
-3. **Ver las tablas creadas**
-```bash
-docker exec -it blog_mysql mysql -uroot -proot blog_db -e "SHOW TABLES;"
 ```
-
-4. **Ver los posts en la base de datos**
-```bash
-docker exec -it blog_mysql mysql -uroot -proot blog_db -e "SELECT * FROM blog_posts;"
+src/test/java/
+└── org/example/crud_blog/
+    └── CrudBlogApplicationTests.java
 ```
 
 ## 📊 Análisis con SonarQube
 
-Para analizar el código con SonarQube:
+### Iniciar SonarQube
 
-1. **Iniciar SonarQube con Docker**
 ```bash
 docker run -d --name sonarqube -p 9000:9000 sonarqube:latest
 ```
 
-2. **Acceder a SonarQube**
-- URL: http://localhost:9000
-- Usuario: admin
-- Password: admin
+### Analizar el Proyecto
 
-3. **Crear proyecto y obtener token**
-
-4. **Ejecutar análisis**
 ```bash
 ./mvnw clean verify sonar:sonar \
   -Dsonar.projectKey=blog-crud \
@@ -271,81 +270,233 @@ docker run -d --name sonarqube -p 9000:9000 sonarqube:latest
   -Dsonar.login=<tu-token>
 ```
 
-## 🛠️ Resolución de Problemas
+### Métricas Esperadas
+
+- ✅ Calificación: A
+- ✅ Cobertura: > 80%
+- ✅ Code Smells: 0 críticos
+- ✅ Deuda Técnica: < 1 día
+- ✅ Complejidad Ciclomática: < 10
+
+## 🔧 Configuración
+
+### Archivo `application.properties`
+
+```properties
+# Servidor
+server.port=8080
+
+# Base de Datos
+spring.datasource.url=jdbc:mysql://localhost:3306/blog_db
+spring.datasource.username=root
+spring.datasource.password=root
+
+# JPA/Hibernate
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+# Logging
+logging.level.org.example.crud_blog=DEBUG
+```
+
+### Variables de Entorno en Docker
+
+```yaml
+environment:
+  SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/blog_db
+  SPRING_DATASOURCE_USERNAME: root
+  SPRING_DATASOURCE_PASSWORD: root
+```
+
+## 🛠️ Tecnologías Utilizadas
+
+- **Backend**:
+    - Java 17
+    - Spring Boot 3.4.1
+    - Spring Data JPA
+    - Spring Web
+    - Bean Validation
+
+- **Base de Datos**:
+    - MySQL 8.0
+    - Flyway (opcional)
+
+- **Frontend**:
+    - HTML5
+    - CSS3 (con animaciones y gradientes)
+    - JavaScript Vanilla (ES6+)
+    - Fetch API
+
+- **DevOps**:
+    - Docker
+    - Docker Compose
+    - Maven 3.9.11
+
+- **Herramientas de Desarrollo**:
+    - Lombok
+    - SLF4J (Logging)
+    - H2 Database (Testing)
+
+## 📁 Estructura del Proyecto
+
+```
+CRUD_Blog/
+├── src/
+│   ├── main/
+│   │   ├── java/org/example/crud_blog/
+│   │   │   ├── CrudBlogApplication.java
+│   │   │   ├── application/
+│   │   │   │   ├── dto/
+│   │   │   │   │   ├── BlogPostDTO.java
+│   │   │   │   │   ├── CreateBlogPostRequest.java
+│   │   │   │   │   └── UpdateBlogPostRequest.java
+│   │   │   │   ├── mapper/
+│   │   │   │   │   └── BlogPostMapper.java
+│   │   │   │   └── service/
+│   │   │   │       ├── BlogPostService.java
+│   │   │   │       └── BlogPostServiceImpl.java
+│   │   │   ├── domain/
+│   │   │   │   └── entity/
+│   │   │   │       └── BlogPost.java
+│   │   │   ├── infrastructure/
+│   │   │   │   ├── exception/
+│   │   │   │   │   ├── ErrorResponse.java
+│   │   │   │   │   ├── GlobalExceptionHandler.java
+│   │   │   │   │   └── ResourceNotFoundException.java
+│   │   │   │   └── repository/
+│   │   │   │       └── BlogPostRepository.java
+│   │   │   └── presentation/
+│   │   │       └── controller/
+│   │   │           └── BlogPostController.java
+│   │   └── resources/
+│   │       ├── static/
+│   │       │   └── index.html
+│   │       └── application.properties
+│   └── test/
+│       └── java/org/example/crud_blog/
+│           └── CrudBlogApplicationTests.java
+├── init-db/
+│   └── 01-init.sql
+├── docker-compose.yml
+├── Dockerfile
+├── pom.xml
+├── README.md
+├── DEPLOYMENT.md
+└── ARQUITECTURA_Y_BUENAS_PRACTICAS.md
+```
+
+## 🔍 Solución de Problemas
 
 ### La aplicación no puede conectar a MySQL
 
-**Problema**: `Communications link failure`
-
-**Solución**:
 ```bash
-# Esperar a que MySQL esté completamente iniciado
+# Verificar que MySQL está listo
 docker-compose logs -f mysql
 
-# Una vez que veas "ready for connections", reinicia la app
+# Reiniciar la aplicación
 docker-compose restart blog_app
 ```
 
-### Puerto 3306 o 8080 ya en uso
+### Puerto 8080 en uso
 
-**Solución**: Modificar los puertos en `docker-compose.yml`
-```yaml
-ports:
-  - "8081:8080"  # Para la aplicación
-  - "3307:3306"  # Para MySQL
+```bash
+# Windows
+netstat -ano | findstr :8080
+taskkill /PID <PID> /F
+
+# Linux/Mac
+lsof -i :8080
+kill -9 <PID>
 ```
 
-### Los cambios en el código no se reflejan
+### La interfaz web no carga
 
-**Solución**: Reconstruir la imagen
 ```bash
+# Verificar que index.html existe en src/main/resources/static/
+# Reconstruir la imagen
 docker-compose down
+docker-compose up -d --build
+```
+
+### Los cambios no se reflejan
+
+```bash
+# Reconstruir sin cache
 docker-compose build --no-cache
 docker-compose up -d
 ```
 
-## 📝 Validaciones
-
-La API valida automáticamente:
-- ✅ Título: obligatorio, máximo 200 caracteres
-- ✅ Contenido: obligatorio
-- ✅ Autor: obligatorio, máximo 100 caracteres
-- ✅ Fechas: se generan automáticamente
-
-Ejemplo de respuesta de error de validación:
-```json
-{
-  "timestamp": "2025-01-15 10:30:00",
-  "status": 400,
-  "message": "Error de validación en los datos enviados",
-  "path": "/api/posts",
-  "errors": [
-    "Campo 'title': El título es obligatorio",
-    "Campo 'author': El autor es obligatorio"
-  ]
-}
-```
-
 ## 🏆 Buenas Prácticas Implementadas
 
-✅ Arquitectura en capas (DDD)  
-✅ Principios SOLID  
-✅ Separación de responsabilidades  
-✅ DTOs para transferencia de datos  
-✅ Mappers para conversión de objetos  
-✅ Validación de datos con Bean Validation  
-✅ Manejo centralizado de excepciones  
-✅ Logging estructurado  
-✅ Transacciones con Spring  
-✅ Queries optimizadas con Spring Data JPA  
-✅ Documentación completa con Javadoc  
-✅ Configuración externalizada  
-✅ Contenedorización con Docker
+- ✅ Arquitectura en capas (DDD)
+- ✅ Principios SOLID
+- ✅ Separación de responsabilidades
+- ✅ DTOs para transferencia de datos
+- ✅ Mappers para conversión de objetos
+- ✅ Validación con Bean Validation
+- ✅ Manejo centralizado de excepciones
+- ✅ Logging estructurado con SLF4J
+- ✅ Transacciones con Spring
+- ✅ Queries optimizadas con JPA
+- ✅ Documentación completa con Javadoc
+- ✅ Configuración externalizada
+- ✅ Contenedorización con Docker
+- ✅ Prevención de XSS en frontend
+- ✅ Índices en base de datos
 
-## 👨‍💻 Autor
+## 📚 Documentación Adicional
 
-Lab Student - Laboratorio de Programación
+- [DEPLOYMENT.md](DEPLOYMENT.md) - Guía detallada de despliegue
+- [ARQUITECTURA_Y_BUENAS_PRACTICAS.md](ARQUITECTURA_Y_BUENAS_PRACTICAS.md) - Arquitectura y calidad del código
+- Javadoc completo en el código fuente
 
-## 📄 Licencia
+## 👨‍💻 Desarrollo
+
+### Ejecutar en modo desarrollo
+
+```bash
+# Sin Docker (requiere MySQL local)
+./mvnw spring-boot:run
+
+# Con hot reload (DevTools)
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+### Compilar el proyecto
+
+```bash
+# Compilar sin tests
+./mvnw clean package -DskipTests
+
+# Compilar con tests
+./mvnw clean package
+
+# Limpiar compilaciones anteriores
+./mvnw clean
+```
+
+## 🤝 Contribuir
+
+Este es un proyecto educativo para laboratorio. Siéntete libre de:
+- Reportar issues
+- Proponer mejoras
+- Hacer fork del proyecto
+- Enviar pull requests
+
+## 📝 Licencia
 
 Este proyecto es de código abierto para fines educativos.
+
+## 👤 Autor
+
+Juan Jose Naranjo Bocanegra - Laboratorio de Programación
+
+---
+
+## 🎉 ¡Listo para usar!
+
+1. Sigue la [Guía de Despliegue](DEPLOYMENT.md)
+2. Abre http://localhost:8080
+3. ¡Comienza a crear posts!
+
+**¿Preguntas?** Revisa la documentación o los logs: `docker-compose logs -f`
