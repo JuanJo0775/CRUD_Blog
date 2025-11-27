@@ -10,14 +10,17 @@ COPY .mvn .mvn
 COPY mvnw .
 COPY mvnw.cmd .
 
+# Dar permisos de ejecución al wrapper de Maven
+RUN chmod +x mvnw
+
 # Descargar dependencias (esta capa se cachea si pom.xml no cambia)
-RUN ./mvnw dependency:go-offline -B
+RUN ./mvnw dependency:go-offline -B || true
 
 # Copiar código fuente
 COPY src ./src
 
-# Compilar la aplicación
-RUN ./mvnw clean package -DskipTests
+# Compilar la aplicación (saltando tests para acelerar el build)
+RUN ./mvnw clean package -DskipTests -B
 
 # Etapa 2: Runtime
 FROM eclipse-temurin:17-jre-alpine

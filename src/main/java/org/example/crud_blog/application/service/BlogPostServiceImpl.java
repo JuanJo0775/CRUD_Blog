@@ -1,4 +1,4 @@
-package org.example.crud_blog.application.service.impl;
+package org.example.crud_blog.application.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -6,7 +6,6 @@ import org.example.crud_blog.application.dto.BlogPostDTO;
 import org.example.crud_blog.application.dto.CreateBlogPostRequest;
 import org.example.crud_blog.application.dto.UpdateBlogPostRequest;
 import org.example.crud_blog.application.mapper.BlogPostMapper;
-import org.example.crud_blog.application.service.BlogPostService;
 import org.example.crud_blog.domain.entity.BlogPost;
 import org.example.crud_blog.infrastructure.exception.ResourceNotFoundException;
 import org.example.crud_blog.infrastructure.repository.BlogPostRepository;
