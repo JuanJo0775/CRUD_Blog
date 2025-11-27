@@ -18,7 +18,7 @@ services:
     networks:
       - blog_network
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "mysql", "-u", "root", "-proot"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -30,12 +30,11 @@ services:
       dockerfile: Dockerfile
     container_name: blog_spring_app
     depends_on:
-      mysql:
-        condition: service_healthy
+      - mysql
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/blog_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
-      SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: root
+      SPRING_DATASOURCE_USERNAME: bloguser
+      SPRING_DATASOURCE_PASSWORD: blogpass
     ports:
       - "8080:8080"
     networks:
