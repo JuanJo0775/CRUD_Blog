@@ -3,6 +3,7 @@ package org.example.crud_blog.application.service;
 import org.example.crud_blog.application.dto.BlogPostDTO;
 import org.example.crud_blog.application.dto.CreateBlogPostRequest;
 import org.example.crud_blog.application.dto.UpdateBlogPostRequest;
+import org.example.crud_blog.infrastructure.exception.ResourceNotFoundException;
 
 import java.util.List;
 
