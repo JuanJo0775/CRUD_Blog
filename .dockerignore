@@ -1,0 +1,14 @@
+target/
+!target/*.jar
+.mvn/wrapper/maven-wrapper.jar
+.git
+.gitignore
+README.md
+*.md
+.idea
+*.iml
+*.ipr
+*.iws
+.vscode
+.DS_Store
+*.log
